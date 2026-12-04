@@ -88,6 +88,11 @@
     padding: 10px 12px;
 }
 
+.meta-strip__body:has(.meta-strip__link) {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
 .meta-strip__address {
     font-style: normal;
     margin: 0;
@@ -102,6 +107,9 @@
 }
 
 .meta-strip__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-ink);
     text-decoration: none;
 }
@@ -194,9 +202,15 @@
     padding: var(--space-section-y) var(--space-section-x);
 }
 
+.policy-section__body li:has(.policy-section__code-block),
+.policy-section__body li:has(ul),
+.policy-section__body li:has(ol) {
+    max-width: none;
+}
+
 .policy-section__code-block {
     font-family: var(--font-mono);
-    font-size: clamp(0.75rem, 2vw, 0.82rem);
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
     background-color: var(--color-bone);
     border: var(--border-ink);
     padding: 12px;
@@ -204,6 +218,11 @@
     max-width: 100%;
     margin: 10px 0 16px 0;
     line-height: 1.45;
+}
+
+.policy-section__code-block--wrap {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
 }
 
 .policy-section__contact {
@@ -231,6 +250,7 @@
     font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
+    text-wrap: balance;
     margin-bottom: 6px;
     display: block;
     overflow-wrap: anywhere;
@@ -326,8 +346,16 @@
 }
 
 @media (pointer: coarse) {
-    .toc__link {
+    .toc__link,
+    .meta-strip__link {
         min-height: 48px;
+    }
+}
+
+@media (max-width: 599px) {
+    .policy-section__body ul,
+    .policy-section__body ol {
+        padding-left: 16px;
     }
 }
 
@@ -343,7 +371,7 @@
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 960px) {
     .data-table {
         overflow-x: auto;
     }
@@ -385,6 +413,7 @@
         border: var(--border-ink);
         padding: 10px 12px;
         vertical-align: top;
+        overflow-wrap: break-word;
     }
 
     .data-table__head-cell {
@@ -397,8 +426,17 @@
     }
 
     .data-table__row-header {
+        min-width: 180px;
         background-color: var(--color-bone);
         font-weight: 400;
+    }
+
+    .data-table__cell .stamp,
+    .data-table__row-header code,
+    .data-table__cell > code:only-child {
+        overflow-wrap: normal;
+        word-break: normal;
+        white-space: nowrap;
     }
 
     .data-table__cell:last-child {

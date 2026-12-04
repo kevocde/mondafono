@@ -362,7 +362,7 @@
                         <aside class="callout" aria-label="Estatus legal del hash criptográfico como dato del usuario">
                             <div class="band band--glint"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ EL HASH CRIPTOGRÁFICO Y LA CLAVE PÚBLICA SON DATOS DEL USUARIO (SEUDONIMIZADOS) ]</strong>
+                                <strong class="callout__title">[&nbsp;EL HASH CRIPTOGRÁFICO Y LA CLAVE PÚBLICA SON DATOS DEL USUARIO (SEUDONIMIZADOS)&nbsp;]</strong>
                                 <p>
                                     Un resumen criptográfico (<code>HMAC-SHA256</code>) derivado de un número telefónico, así como la clave pública <abbr title="Elliptic Curve Cryptography">ECC</abbr> del dispositivo que firma un reporte y su identificador rotatorio de baliza, <strong>siguen siendo considerados legal y técnicamente datos del usuario (datos personales seudonimizados)</strong>. Aunque Mondafono carece del permiso <code>INTERNET</code> y de servidores centrales —por lo que el desarrollador jamás recibe ni almacena estos datos—, la aplicación <strong>sí recopila y comparte dichos datos seudonimizados fuera de tu teléfono a través de Bluetooth Low Energy (<abbr title="Bluetooth Low Energy">BLE</abbr> <abbr title="Peer-to-Peer">P2P</abbr>)</strong> hacia otros dispositivos Mondafono cercanos cuando participas en la red colaborativa anti-spam.
                                 </p>
@@ -430,7 +430,7 @@
                         <aside class="callout" aria-label="Legal status of cryptographic hashes as user data">
                             <div class="band band--glint"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ CRYPTOGRAPHIC HASHES &amp; PUBLIC KEYS ARE USER DATA (PSEUDONYMIZED) ]</strong>
+                                <strong class="callout__title">[&nbsp;CRYPTOGRAPHIC HASHES &amp; PUBLIC KEYS ARE USER DATA (PSEUDONYMIZED)&nbsp;]</strong>
                                 <p>
                                     A cryptographic digest (<code>HMAC-SHA256</code>) derived from a phone number, together with the device's <abbr title="Elliptic Curve Cryptography">ECC</abbr> public signing key and hourly rotating beacon ID, <strong>are legally and technically considered user data (pseudonymized personal data)</strong>. While Mondafono has no <code>INTERNET</code> permission and no central servers—meaning the developer never receives or stores this information—the application <strong>does collect and share this pseudonymized user data off your device over Bluetooth Low Energy (<abbr title="Bluetooth Low Energy">BLE</abbr> <abbr title="Peer-to-Peer">P2P</abbr>)</strong> with nearby Mondafono peers when participating in collaborative spam protection.
                                 </p>
@@ -564,7 +564,7 @@
                         <h3>3.5. Identificador Rotatorio de Baliza Bluetooth (<code>RotatingBeaconId</code>)</h3>
                         <ul>
                             <li><strong>Qué es:</strong> Un identificador efímero de 7 bytes codificado en Base64URL (10 caracteres ASCII) que cambia automáticamente cada hora en punto:
-                                <pre class="policy-section__code-block">RotatingBeaconId = Base64URL( HMAC-SHA256(appSecret, publicKeyFingerprint || epochHour)[0..6] )</pre>
+                                <pre class="policy-section__code-block policy-section__code-block--wrap">RotatingBeaconId = Base64URL( HMAC-SHA256(appSecret, publicKeyFingerprint || epochHour)[0..6] )</pre>
                                 donde <code>epochHour = floorDiv(System.currentTimeMillis(), 3_600_000)</code>.
                             </li>
                             <li><strong>Cómo lo usa:</strong> Durante la Fase 1 (Descubrimiento) de cada ventana de sincronización Bluetooth, el servicio <code>BleBeaconService</code> emite este ID de 10 caracteres dentro del campo Service Data con el <abbr title="Universally Unique Identifier">UUID</abbr> fijo de servicio <code>0000FD6F-0000-1000-8000-00805F9B34FB</code>. La huella real de tu clave pública (<code>publicKeyFingerprint</code>) <strong>jamás se transmite en claro por la radio</strong>.</li>
@@ -634,7 +634,7 @@
                         <h3>3.5. Hourly Rotating BLE Beacon Identifier (<code>RotatingBeaconId</code>)</h3>
                         <ul>
                             <li><strong>What it is:</strong> A 7-byte (10-character Base64URL) ephemeral identifier that rotates every hour on the hour:
-                                <pre class="policy-section__code-block">RotatingBeaconId = Base64URL( HMAC-SHA256(appSecret, publicKeyFingerprint || epochHour)[0..6] )</pre>
+                                <pre class="policy-section__code-block policy-section__code-block--wrap">RotatingBeaconId = Base64URL( HMAC-SHA256(appSecret, publicKeyFingerprint || epochHour)[0..6] )</pre>
                                 where <code>epochHour = floorDiv(System.currentTimeMillis(), 3_600_000)</code>.
                             </li>
                             <li><strong>How it is used:</strong> During Phase 1 (Discovery) of each scheduled BLE window, <code>BleBeaconService</code> advertises this 10-character rotating ID inside the BLE Service Data payload under fixed service <abbr title="Universally Unique Identifier">UUID</abbr> <code>0000FD6F-0000-1000-8000-00805F9B34FB</code>. Your persistent public-key fingerprint is <strong>never broadcast in clear over the radio</strong>.</li>
@@ -796,7 +796,7 @@
                         <aside class="callout" aria-label="4 reglas de validación criptográfica de ReportValidator">
                             <div class="band band--glint"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ 4 REGLAS DE VALIDACIÓN CRIPTOGRÁFICA ANTES DE ACEPTAR CUALQUIER REPORTE (ReportValidator.kt) ]</strong>
+                                <strong class="callout__title">[&nbsp;4 REGLAS DE VALIDACIÓN CRIPTOGRÁFICA ANTES DE ACEPTAR CUALQUIER REPORTE (ReportValidator.kt)&nbsp;]</strong>
                                 <p>Ningún reporte recibido por Bluetooth se confía a ciegas. Antes de guardarse en <code>spam_reports</code>, <code>ReportValidator</code> exige que supere cuatro verificaciones matemáticas:</p>
                                 <ol>
                                     <li><strong>Verificación de Firma Digital (<code>INVALID_SIGNATURE</code>):</strong> La firma ECDSA (<code>SHA256withECDSA</code>) debe ser matemáticamente válida para la clave pública <code>created_by</code> sobre <code>phone_hash|created_at|seq_num</code>.</li>
@@ -824,7 +824,7 @@
                         <aside class="callout" aria-label="4 cryptographic validation gates in ReportValidator">
                             <div class="band band--glint"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ 4 CRYPTOGRAPHIC VALIDATION GATES BEFORE PERSISTING ANY REMOTE REPORT (ReportValidator.kt) ]</strong>
+                                <strong class="callout__title">[&nbsp;4 CRYPTOGRAPHIC VALIDATION GATES BEFORE PERSISTING ANY REMOTE REPORT (ReportValidator.kt)&nbsp;]</strong>
                                 <p>No report received over Bluetooth is ever trusted blindly. Before persisting to <code>spam_reports</code>, <code>ReportValidator</code> enforces four mandatory checks:</p>
                                 <ol>
                                     <li><strong>ECDSA Signature Verification (<code>INVALID_SIGNATURE</code>):</strong> The <code>SHA256withECDSA</code> signature must cryptographically verify against the origin public key <code>created_by</code> over <code>phone_hash|created_at|seq_num</code>.</li>
@@ -1140,7 +1140,7 @@
                         <aside class="callout" aria-label="Declaración de No Venta ni Compartición bajo CCPA y CPRA">
                             <div class="band band--sage"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ DECLARACIÓN EXPRESA: NO VENDEMOS NI COMPARTIMOS INFORMACIÓN PERSONAL ]</strong>
+                                <strong class="callout__title">[&nbsp;DECLARACIÓN EXPRESA: NO VENDEMOS NI COMPARTIMOS INFORMACIÓN PERSONAL&nbsp;]</strong>
                                 <p>
                                     <strong>Mondafono NO vende («Sell») ni comparte («Share» para publicidad conductual de contexto cruzado) tu información personal con terceros, corredores de datos (<em>Data Brokers</em>) ni redes publicitarias</strong>, ni lo ha hecho en los últimos 12 meses. Asimismo, Mondafono no recopila ni utiliza Información Personal Sensible (<em>Sensitive Personal Information</em>) para inferir características sobre los consumidores.
                                 </p>
@@ -1175,7 +1175,7 @@
                         <aside class="callout" aria-label="CCPA and CPRA statutory notice of non-sale of personal information">
                             <div class="band band--sage"></div>
                             <div class="callout__body">
-                                <strong class="callout__title">[ STATUTORY NOTICE: WE DO NOT SELL OR SHARE PERSONAL INFORMATION ]</strong>
+                                <strong class="callout__title">[&nbsp;STATUTORY NOTICE: WE DO NOT SELL OR SHARE PERSONAL INFORMATION&nbsp;]</strong>
                                 <p>
                                     <strong>Mondafono does NOT "sell" or "share" (for cross-context behavioral advertising) any personal information with third parties, data brokers, or ad networks</strong>, and has not done so in the preceding 12 months. Furthermore, Mondafono does not collect or process Sensitive Personal Information to infer characteristics about any consumer.
                                 </p>
