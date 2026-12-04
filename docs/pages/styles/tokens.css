@@ -29,7 +29,7 @@
     --space-section-y: clamp(14px, 2.5vw, 22px);
     --space-section-x: clamp(12px, 2.5vw, 20px);
 
-    --text-masthead: clamp(1.75rem, 4.6vw, 2.85rem);
+    --text-masthead: clamp(1.5rem, 3.8vw, 2.65rem);
     --text-display: clamp(1.85rem, 4.2vw, 3.1rem);
     --text-h1: clamp(1.22rem, 2.5vw, 1.48rem);
     --text-h2: clamp(1rem, 2vw, 1.2rem);
