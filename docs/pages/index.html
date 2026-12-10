@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Mondafono — El fin de las llamadas spam en Android</title>
+    <meta name="description" content="Mondafono es la app open-source para Android que rechaza llamadas de spam antes de sonar usando CallScreeningService y una red P2P por Bluetooth sin servidores ni permiso INTERNET.">
+    <meta name="keywords" content="Mondafono, anti-spam Android, bloqueador de llamadas spam, open source, CallScreeningService, Bluetooth Low Energy, BLE P2P, privacidad, sin servidores, Kevocde">
+    <meta name="author" content="Kevocde">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#F2ECE1">
+    <meta name="color-scheme" content="light">
+
+    <link rel="canonical" href="https://mondafono.polyrics.dev/">
+    <link rel="alternate" hreflang="es" href="https://mondafono.polyrics.dev/?lang=es">
+    <link rel="alternate" hreflang="en" href="https://mondafono.polyrics.dev/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://mondafono.polyrics.dev/">
+
+    <link rel="icon" type="image/webp" href="assets/logo.webp">
+    <link rel="apple-touch-icon" href="assets/logo.webp">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mondafono.polyrics.dev/">
+    <meta property="og:site_name" content="Mondafono">
+    <meta property="og:title" content="Mondafono — El fin de las llamadas spam en Android">
+    <meta property="og:description" content="Filtro anti-spam Android de código abierto (~161 KB) que bloquea llamadas antes de sonar mediante red colaborativa Bluetooth P2P sin servidores ni cuentas.">
+    <meta property="og:image" content="https://mondafono.polyrics.dev/assets/screenshots/guard-pending-es.webp">
+    <meta property="og:image:alt" content="Interfaz real de Mondafono en Android con guardia activa y veredictos pendientes">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mondafono — El fin de las llamadas spam en Android">
+    <meta name="twitter:description" content="App open-source (~161 KB) que bloquea spam antes de sonar. Red BLE P2P sin servidores, sin cuentas y sin permiso INTERNET.">
+    <meta name="twitter:image" content="https://mondafono.polyrics.dev/assets/screenshots/guard-pending-es.webp">
+
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/landing.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://mondafono.polyrics.dev/#website",
+                "url": "https://mondafono.polyrics.dev/",
+                "name": "Mondafono",
+                "inLanguage": ["es", "en"]
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://mondafono.polyrics.dev/#app",
+                "name": "Mondafono",
+                "alternateName": "Mondáfono",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Android 12+ (API 31+)",
+                "softwareVersion": "1.0",
+                "fileSize": "161KB",
+                "isAccessibleForFree": true,
+                "url": "https://mondafono.polyrics.dev/",
+                "downloadUrl": "https://play.google.com/store/apps/details?id=dev.polyrics.mondafono",
+                "codeRepository": "https://github.com/kevocde/mondafone",
+                "image": "https://mondafono.polyrics.dev/assets/logo.webp",
+                "screenshot": [
+                    "https://mondafono.polyrics.dev/assets/screenshots/guard-pending-es.webp",
+                    "https://mondafono.polyrics.dev/assets/screenshots/guard-blacklist-es.webp",
+                    "https://mondafono.polyrics.dev/assets/screenshots/guard-whitelist-es.webp"
+                ],
+                "description": "Aplicación Android open-source que rechaza llamadas de spam antes de sonar mediante CallScreeningService y sincronización P2P por Bluetooth Low Energy sin servidores centrales ni permiso INTERNET.",
+                "author": {
+                    "@type": "Person",
+                    "name": "Kevocde",
+                    "email": "kevind.guzmand@gmail.com",
+                    "url": "https://github.com/kevocde"
+                },
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            }
+        ]
+    }
+    </script>
+</head>
+<body
+    data-title-es="Mondafono — El fin de las llamadas spam en Android"
+    data-title-en="Mondafono — The end of spam calls on Android"
+    data-desc-es="Mondafono es la app open-source para Android que rechaza llamadas de spam antes de sonar usando CallScreeningService y una red P2P por Bluetooth sin servidores ni permiso INTERNET."
+    data-desc-en="Mondafono is the open-source Android app that rejects spam calls before your phone rings using CallScreeningService and a serverless Bluetooth P2P shield with no INTERNET permission."
+>
+
+<a class="skip-link" href="#main-content">
+    <span lang="es">Saltar al contenido principal</span>
+    <span lang="en">Skip to main content</span>
+</a>
+
+<div class="page">
+
+    <header class="masthead">
+        <a class="masthead__home" href="./index.html" data-keep-lang="./index.html">
+            <figure class="masthead__logo-box">
+                <img class="masthead__logo" src="assets/logo.webp" alt="Logotipo de Mondafono" width="62" height="62" decoding="async">
+            </figure>
+            <p class="masthead__title">MONDAFONO</p>
+        </a>
+
+        <div class="masthead__controls">
+            <nav class="masthead__nav" aria-label="Navegación principal / Primary navigation">
+                <a class="btn btn--mono btn--compact btn--grow" href="./privacy-policy/index.html" data-keep-lang="./privacy-policy/index.html">
+                    <span lang="es">[ PRIVACIDAD ]</span>
+                    <span lang="en">[ PRIVACY ]</span>
+                </a>
+                <a class="btn btn--mono btn--compact btn--grow" href="https://github.com/kevocde/mondafone" target="_blank" rel="noopener noreferrer">
+                    [ GITHUB ]
+                </a>
+            </nav>
+
+            <div class="masthead__lang" role="group" aria-label="Idioma / Language">
+                <button type="button" class="btn btn--mono btn--compact btn--grow btn--active" data-lang-switch="es" aria-pressed="true">[ ES ]</button>
+                <button type="button" class="btn btn--mono btn--compact btn--grow" data-lang-switch="en" aria-pressed="false">[ EN ]</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="page__main">
+
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero__dispatch">
+                <article class="panel panel--raised">
+                    <div class="band--triband" aria-hidden="true">
+                        <div class="band__seg--sage"></div>
+                        <div class="band__seg--ochre"></div>
+                        <div class="band__seg--brick"></div>
+                    </div>
+                    <div class="hero__bar">
+                        <span class="hero__id">MONDAFONO // FOSS</span>
+                        <span class="stamp stamp--sage">
+                            <span lang="es">[ GUARDIA ACTIVA ]</span>
+                            <span lang="en">[ ACTIVE GUARD ]</span>
+                        </span>
+                    </div>
+                    <div class="hero__body">
+                        <h1 id="hero-heading" class="hero__headline">
+                            <span lang="es">El fin de las llamadas spam</span>
+                            <span lang="en">The end of spam calls</span>
+                        </h1>
+                        <p class="hero__lead" lang="es">
+                            App Android open-source que rechaza llamadas comerciales y estafas antes de que tu teléfono suene. Protege tu línea con tus propios veredictos y un escudo vecinal por Bluetooth sin servidores, cuentas ni conexión a Internet.
+                        </p>
+                        <p class="hero__lead" lang="en">
+                            Open-source Android app that rejects spam and scam calls before your phone ever rings. Protects your line with your own verdicts and a nearby Bluetooth P2P shield — zero servers, zero accounts, zero internet access.
+                        </p>
+
+                        <div class="hero__stamps">
+                            <span class="stamp stamp--bone">[ ~161 KB APK ]</span>
+                            <span class="stamp stamp--ochre">[ BLE P2P ]</span>
+                            <span class="stamp stamp--brick">
+                                <span lang="es">[ SIN INTERNET ]</span>
+                                <span lang="en">[ NO INTERNET ]</span>
+                            </span>
+                            <span class="stamp stamp--stock">[ ANDROID 12+ ]</span>
+                        </div>
+
+                        <div class="hero__actions">
+                            <a class="btn btn--sage btn--grow" href="https://play.google.com/store/apps/details?id=dev.polyrics.mondafono" target="_blank" rel="noopener noreferrer">
+                                <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                    <polygon points="3,2 14,8 3,14"></polygon>
+                                </svg>
+                                <span lang="es">Descargar en Google Play</span>
+                                <span lang="en">Get it on Google Play</span>
+                            </a>
+                            <a class="btn btn--stock btn--grow" href="https://github.com/kevocde/mondafone" target="_blank" rel="noopener noreferrer">
+                                <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                                    <polyline points="5,4 1,8 5,12"></polyline>
+                                    <polyline points="11,4 15,8 11,12"></polyline>
+                                    <line x1="9" y1="2" x2="7" y2="14"></line>
+                                </svg>
+                                <span lang="es">Código fuente en GitHub</span>
+                                <span lang="en">Source on GitHub</span>
+                            </a>
+                        </div>
+
+                        <p class="hero__footnote">
+                            <span lang="es">&gt; Gratis · Sin anuncios · Sin configuración · dev.polyrics.mondafono</span>
+                            <span lang="en">&gt; Free · No ads · Zero config · dev.polyrics.mondafono</span>
+                        </p>
+                    </div>
+                </article>
+
+                <div class="readiness" aria-label="Etapas de protección activa / Active protection stages">
+                    <div class="readiness__cell">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="readiness__body">
+                            <span lang="es">[OK] FILTRO</span>
+                            <span lang="en">[OK] FILTER</span>
+                        </div>
+                    </div>
+                    <div class="readiness__cell">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="readiness__body">
+                            <span lang="es">[OK] AVISOS</span>
+                            <span lang="en">[OK] ALERTS</span>
+                        </div>
+                    </div>
+                    <div class="readiness__cell">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="readiness__body">
+                            <span lang="es">[OK] RED BLE</span>
+                            <span lang="en">[OK] BLE NET</span>
+                        </div>
+                    </div>
+                    <div class="readiness__cell">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="readiness__body">
+                            <span lang="es">[OK] ENERGÍA</span>
+                            <span lang="en">[OK] POWER</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__metrics" aria-label="Datos técnicos clave / Key technical metrics">
+                    <div class="stat-tile">
+                        <div class="band band--thin band--brick" aria-hidden="true"></div>
+                        <div class="stat-tile__body">
+                            <span class="stat-tile__value">0</span>
+                            <span class="stat-tile__label" lang="es">Servidores</span>
+                            <span class="stat-tile__label" lang="en">Servers</span>
+                        </div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="band band--thin band--ochre" aria-hidden="true"></div>
+                        <div class="stat-tile__body">
+                            <span class="stat-tile__value">161&nbsp;KB</span>
+                            <span class="stat-tile__label" lang="es">Peso APK</span>
+                            <span class="stat-tile__label" lang="en">APK Size</span>
+                        </div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="stat-tile__body">
+                            <span class="stat-tile__value">0&nbsp;ms</span>
+                            <span class="stat-tile__label" lang="es">Timbre spam</span>
+                            <span class="stat-tile__label" lang="en">Spam Ring</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="showcase" aria-label="Capturas reales de la aplicación / Real application screenshots">
+                <div class="tabs" role="tablist" aria-label="Pantallas de Mondafono / Mondafono screens">
+                    <button
+                        type="button"
+                        id="tab-pending"
+                        class="tabs__tab tabs__tab--active"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-pending"
+                        data-screen-tab
+                    >
+                        <span lang="es">Pendientes</span>
+                        <span lang="en">Pending</span>
+                        <span class="tabs__coin">3</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-blacklist"
+                        class="tabs__tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-blacklist"
+                        tabindex="-1"
+                        data-screen-tab
+                    >
+                        <span lang="es">Bloqueados</span>
+                        <span lang="en">Blacklist</span>
+                        <span class="tabs__coin">3</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="tab-whitelist"
+                        class="tabs__tab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-whitelist"
+                        tabindex="-1"
+                        data-screen-tab
+                    >
+                        <span lang="es">Permitidos</span>
+                        <span lang="en">Whitelist</span>
+                        <span class="tabs__coin">3</span>
+                    </button>
+                </div>
+
+                <div class="showcase__stage panel__body--ticks">
+                    <div id="panel-pending" class="showcase__viewport" role="tabpanel" aria-labelledby="tab-pending" data-screen-panel>
+                        <div class="handset">
+                            <div class="handset__speaker" aria-hidden="true"></div>
+                            <div class="handset__screen">
+                                <img
+                                    class="handset__img"
+                                    src="assets/screenshots/guard-pending-es.webp"
+                                    data-src-es="assets/screenshots/guard-pending-es.webp"
+                                    data-src-en="assets/screenshots/guard-pending-en.webp"
+                                    alt="Captura real de Mondafono mostrando la guardia activa y llamadas pendientes por clasificar"
+                                    data-alt-es="Captura real de Mondafono mostrando la guardia activa y llamadas pendientes por clasificar"
+                                    data-alt-en="Real Mondafono screenshot showing active guard status and pending calls to classify"
+                                    width="640"
+                                    height="913"
+                                    fetchpriority="high"
+                                    decoding="sync"
+                                    draggable="false"
+                                    data-presentation-img
+                                >
+                            </div>
+                        </div>
+                        <p class="showcase__caption">
+                            <span lang="es">&gt; Guardia activa: clasifica números desconocidos en un toque.</span>
+                            <span lang="en">&gt; Active guard: classify unknown callers with a single tap.</span>
+                        </p>
+                    </div>
+
+                    <div id="panel-blacklist" class="showcase__viewport" role="tabpanel" aria-labelledby="tab-blacklist" hidden data-screen-panel>
+                        <div class="handset">
+                            <div class="handset__speaker" aria-hidden="true"></div>
+                            <div class="handset__screen">
+                                <img
+                                    class="handset__img"
+                                    src="assets/screenshots/guard-blacklist-es.webp"
+                                    data-src-es="assets/screenshots/guard-blacklist-es.webp"
+                                    data-src-en="assets/screenshots/guard-blacklist-en.webp"
+                                    alt="Captura real de Mondafono mostrando la pestaña de números bloqueados por el usuario"
+                                    data-alt-es="Captura real de Mondafono mostrando la pestaña de números bloqueados por el usuario"
+                                    data-alt-en="Real Mondafono screenshot showing the user's reported blacklist tab"
+                                    width="640"
+                                    height="913"
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable="false"
+                                    data-presentation-img
+                                >
+                            </div>
+                        </div>
+                        <p class="showcase__caption">
+                            <span lang="es">&gt; Reportes propios firmados con ECDSA y reversibles con [x].</span>
+                            <span lang="en">&gt; Own reports signed with ECDSA and reversible with [x].</span>
+                        </p>
+                    </div>
+
+                    <div id="panel-whitelist" class="showcase__viewport" role="tabpanel" aria-labelledby="tab-whitelist" hidden data-screen-panel>
+                        <div class="handset">
+                            <div class="handset__speaker" aria-hidden="true"></div>
+                            <div class="handset__screen">
+                                <img
+                                    class="handset__img"
+                                    src="assets/screenshots/guard-whitelist-es.webp"
+                                    data-src-es="assets/screenshots/guard-whitelist-es.webp"
+                                    data-src-en="assets/screenshots/guard-whitelist-en.webp"
+                                    alt="Captura real de Mondafono mostrando la pestaña de números permitidos"
+                                    data-alt-es="Captura real de Mondafono mostrando la pestaña de números permitidos"
+                                    data-alt-en="Real Mondafono screenshot showing the whitelisted numbers tab"
+                                    width="640"
+                                    height="913"
+                                    loading="lazy"
+                                    decoding="async"
+                                    draggable="false"
+                                    data-presentation-img
+                                >
+                            </div>
+                        </div>
+                        <p class="showcase__caption">
+                            <span lang="es">&gt; Lista blanca local: siempre tiene prioridad sobre cualquier reporte.</span>
+                            <span lang="en">&gt; Local whitelist: always takes precedence over any spam report.</span>
+                        </p>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="section panel" aria-labelledby="how-heading">
+            <div class="band band--sage" aria-hidden="true"></div>
+            <header class="panel__header">
+                <h2 id="how-heading" class="panel__title">
+                    <span lang="es">Cómo detiene el spam antes de sonar</span>
+                    <span lang="en">How it stops spam before it rings</span>
+                </h2>
+                <span class="panel__code">[ CallScreeningService ]</span>
+            </header>
+            <div class="panel__body panel__body--ticks">
+                <div class="cascade">
+                    <article class="cascade__step">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="cascade__body">
+                            <div class="cascade__top">
+                                <span class="cascade__index">01</span>
+                                <span class="stamp stamp--sage">[OK]</span>
+                            </div>
+                            <h3 class="cascade__title">
+                                <span lang="es">Tus contactos pasan directo</span>
+                                <span lang="en">Contacts ring straight through</span>
+                            </h3>
+                            <p class="cascade__text" lang="es">Android omite tus contactos de forma nativa. Mondafono nunca pide acceso a tu agenda.</p>
+                            <p class="cascade__text" lang="en">Android Telecom skips your contacts natively. Mondafono never requests contact access.</p>
+                        </div>
+                    </article>
+
+                    <article class="cascade__step">
+                        <div class="band band--thin band--sage" aria-hidden="true"></div>
+                        <div class="cascade__body">
+                            <div class="cascade__top">
+                                <span class="cascade__index">02</span>
+                                <span class="stamp stamp--stock">[ALLOW]</span>
+                            </div>
+                            <h3 class="cascade__title">
+                                <span lang="es">Tu lista blanca manda</span>
+                                <span lang="en">Your whitelist wins</span>
+                            </h3>
+                            <p class="cascade__text" lang="es">Si marcas un número como seguro, siempre entrará sin interrupciones.</p>
+                            <p class="cascade__text" lang="en">Numbers you mark as safe always ring, overriding any community report.</p>
+                        </div>
+                    </article>
+
+                    <article class="cascade__step">
+                        <div class="band band--thin band--brick" aria-hidden="true"></div>
+                        <div class="cascade__body">
+                            <div class="cascade__top">
+                                <span class="cascade__index">03</span>
+                                <span class="stamp stamp--brick">[BLOCK]</span>
+                            </div>
+                            <h3 class="cascade__title">
+                                <span lang="es">Tus reportes bloquean al instante</span>
+                                <span lang="en">Your reports block immediately</span>
+                            </h3>
+                            <p class="cascade__text" lang="es">Cualquier número que marques como spam se rechaza en silencio y se guarda solo como hash.</p>
+                            <p class="cascade__text" lang="en">Any number you flag as spam is silently rejected and stored as a signed hash.</p>
+                        </div>
+                    </article>
+
+                    <article class="cascade__step">
+                        <div class="band band--thin band--ochre" aria-hidden="true"></div>
+                        <div class="cascade__body">
+                            <div class="cascade__top">
+                                <span class="cascade__index">04</span>
+                                <span class="stamp stamp--ochre">1 - 2^-n</span>
+                            </div>
+                            <h3 class="cascade__title">
+                                <span lang="es">Escudo vecinal BLE P2P</span>
+                                <span lang="en">Nearby BLE P2P shield</span>
+                            </h3>
+                            <p class="cascade__text" lang="es">Dispositivos cercanos intercambian hashes firmados por Bluetooth; a más reportes, mayor bloqueo.</p>
+                            <p class="cascade__text" lang="en">Nearby phones exchange signed hashes over Bluetooth; more reporters raise block probability.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section panel" aria-labelledby="privacy-heading">
+            <div class="band band--ochre" aria-hidden="true"></div>
+            <header class="panel__header">
+                <h2 id="privacy-heading" class="panel__title">
+                    <span lang="es">Privacidad por arquitectura</span>
+                    <span lang="en">Privacy by architecture</span>
+                </h2>
+                <span class="panel__code">[ ZERO-CLOUD ]</span>
+            </header>
+            <div class="panel__body panel__body--ticks">
+                <div class="ledger">
+                    <ul class="ledger__list">
+                        <li class="ledger__item">
+                            <div class="ledger__item-head">
+                                <span class="stamp stamp--brick">[NO] INTERNET</span>
+                                <strong class="ledger__item-title" lang="es">Sin permiso de red en AndroidManifest</strong>
+                                <strong class="ledger__item-title" lang="en">No network permission in AndroidManifest</strong>
+                            </div>
+                            <p class="ledger__item-desc" lang="es">Android bloquea a nivel de kernel cualquier conexión a servidores, telemetría o rastreadores.</p>
+                            <p class="ledger__item-desc" lang="en">Android blocks any socket or cloud upload at the OS level — zero analytics or trackers.</p>
+                        </li>
+                        <li class="ledger__item">
+                            <div class="ledger__item-head">
+                                <span class="stamp stamp--sage">[OK] HMAC-SHA256 + ECDSA</span>
+                                <strong class="ledger__item-title" lang="es">Solo hashes firmados y baliza rotatoria</strong>
+                                <strong class="ledger__item-title" lang="en">Signed hashes and hourly rotating beacon</strong>
+                            </div>
+                            <p class="ledger__item-desc" lang="es">Los números en texto claro nunca salen de tu teléfono; por BLE solo viajan hashes firmados con Android Keystore.</p>
+                            <p class="ledger__item-desc" lang="en">Plain numbers never leave your phone; BLE sync exchanges only Keystore-signed digests.</p>
+                        </li>
+                        <li class="ledger__item">
+                            <div class="ledger__item-head">
+                                <span class="stamp stamp--ochre">[NO] CONTACTOS · GPS · HISTORIAL</span>
+                                <strong class="ledger__item-title" lang="es">Cero permisos sensibles</strong>
+                                <strong class="ledger__item-title" lang="en">Zero sensitive permissions</strong>
+                            </div>
+                            <p class="ledger__item-desc" lang="es">No solicita contactos, registro de llamadas ni ubicación (<code>neverForLocation</code> obligatorio en BLE).</p>
+                            <p class="ledger__item-desc" lang="en">Never requests contacts, call logs, or location (<code>neverForLocation</code> enforced on BLE scan).</p>
+                        </li>
+                    </ul>
+
+                    <aside class="ledger__policy">
+                        <div class="band band--hatched" aria-hidden="true"></div>
+                        <div class="ledger__policy-body">
+                            <div>
+                                <h3 class="ledger__policy-title">
+                                    <span lang="es">Política de Privacidad verificable</span>
+                                    <span lang="en">Auditable Privacy Policy</span>
+                                </h3>
+                                <p class="ledger__policy-text" lang="es">
+                                    Consulta el esquema completo de SQLite local, el protocolo criptográfico BLE P2P, la auditoría de permisos y tus derechos bajo RGPD y CCPA/CPRA.
+                                </p>
+                                <p class="ledger__policy-text" lang="en">
+                                    Inspect the full on-device SQLite schema, BLE P2P cryptographic protocol, Android permissions audit, and GDPR / CCPA-CPRA disclosures.
+                                </p>
+                            </div>
+                            <a class="btn btn--ochre" href="./privacy-policy/index.html" data-keep-lang="./privacy-policy/index.html">
+                                <span lang="es">Leer Política de Privacidad</span>
+                                <span lang="en">Read Privacy Policy</span>
+                            </a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="closing" aria-label="Descarga y autoría / Download and creator">
+            <article class="closing__card">
+                <div class="band band--sage" aria-hidden="true"></div>
+                <div class="closing__body">
+                    <div>
+                        <h2 class="closing__title">
+                            <span lang="es">Dónde descargar</span>
+                            <span lang="en">Where to download</span>
+                        </h2>
+                        <p class="closing__text" lang="es">
+                            Instala Mondafono desde Google Play o compila el APK directamente desde el repositorio oficial de código abierto.
+                        </p>
+                        <p class="closing__text" lang="en">
+                            Install Mondafono from Google Play or build the reproducible APK directly from the official open-source repository.
+                        </p>
+                        <ul class="closing__meta">
+                            <li class="closing__meta-item">&gt; ID: dev.polyrics.mondafono</li>
+                            <li class="closing__meta-item">&gt; Android 12+ (minSdk 31) · ~161&nbsp;KB</li>
+                        </ul>
+                    </div>
+                    <div class="closing__actions">
+                        <a class="btn btn--sage btn--grow" href="https://play.google.com/store/apps/details?id=dev.polyrics.mondafono" target="_blank" rel="noopener noreferrer">
+                            Google Play
+                        </a>
+                        <a class="btn btn--stock btn--grow" href="https://github.com/kevocde/mondafone/releases" target="_blank" rel="noopener noreferrer">
+                            <span lang="es">Releases GitHub</span>
+                            <span lang="en">GitHub Releases</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="closing__card">
+                <div class="band band--glint" aria-hidden="true"></div>
+                <div class="closing__body">
+                    <div>
+                        <h2 class="closing__title">
+                            <span lang="es">Quién lo hizo</span>
+                            <span lang="en">Who built it</span>
+                        </h2>
+                        <p class="closing__text" lang="es">
+                            Creado por <strong>Kevocde</strong> como proyecto libre y minimalista, escrito en Kotlin puro usando únicamente APIs nativas del framework de Android, sin dependencias de terceros.
+                        </p>
+                        <p class="closing__text" lang="en">
+                            Built by <strong>Kevocde</strong> as a minimal Free &amp; Open-Source project in pure Kotlin using only native Android framework APIs and zero third-party UI or network libraries.
+                        </p>
+                        <ul class="closing__meta">
+                            <li class="closing__meta-item">&gt; Autor / Author: Kevocde</li>
+                            <li class="closing__meta-item"><a class="closing__meta-link" href="mailto:kevind.guzmand@gmail.com">&gt; kevind.guzmand@gmail.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="closing__actions">
+                        <a class="btn btn--stock btn--grow" href="https://github.com/kevocde/mondafone" target="_blank" rel="noopener noreferrer">
+                            <span lang="es">Auditar código</span>
+                            <span lang="en">Audit source</span>
+                        </a>
+                        <a class="btn btn--stock btn--grow" href="mailto:kevind.guzmand@gmail.com">
+                            <span lang="es">Contacto</span>
+                            <span lang="en">Contact</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <small class="footer__info">
+            <strong>MONDAFONO</strong> // <code>dev.polyrics.mondafono</code> — Kevocde (<time datetime="2026">2026</time>)
+        </small>
+        <div class="footer__links">
+            <a class="footer__link" href="./privacy-policy/index.html" data-keep-lang="./privacy-policy/index.html">
+                <span lang="es">Política de Privacidad</span>
+                <span lang="en">Privacy Policy</span>
+            </a>
+            <a class="footer__link" href="https://github.com/kevocde/mondafone" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="footer__link" href="https://play.google.com/store/apps/details?id=dev.polyrics.mondafono" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+        <small class="footer__badge">[ ZERO SERVERS // NO INTERNET PERMISSION // P2P BLE GUARD ]</small>
+    </footer>
+
+</div>
+
+<script src="scripts/i18n.js" defer></script>
+<script src="scripts/showcase.js" defer></script>
+
+</body>
+</html>
