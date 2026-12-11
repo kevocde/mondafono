@@ -1,0 +1,22 @@
+sdk.dir=/home/kevogamer/Android/Sdk
+
+# Configuración tipo cron para la ejecución del beacon: cada 5 minutos
+mondafono.beacon.cron=*/5 4-22 * * *
+
+# Tiempo en que el beacon está activo: 10 segundos
+mondafono.beacon.window.ms=10000
+
+# Clave secreta de la aplicación por seguridad
+mondafono.beacon.app.secret=
+
+# Tiempo de expiración de reportes de spam: 15 días
+mondafono.report.max.age.days=15
+
+# Tiempo de expiración en conexiones gatt: 2 segundos
+mondafono.sync.idle.timeout.ms=2000
+
+# Tiempo en que la fase de sincronización varios dispositivos: 14 segundos
+mondafono.gatt.lifetime.ms=14000
+
+# URL pública de la Política de Privacidad
+mondafono.privacy.policy.url=
